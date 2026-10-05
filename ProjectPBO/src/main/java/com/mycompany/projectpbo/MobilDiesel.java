@@ -4,7 +4,7 @@
 
 package com.mycompany.projectpbo;
 
-public class MobilDiesel extends Mobil {
+public class MobilDiesel extends Mobil implements Perawatan, PenilaianKondisi {
 
     private double jumlahSolar;
     private int totalBayar;
@@ -13,7 +13,8 @@ public class MobilDiesel extends Mobil {
             String platMobil, int tarifPerHari,
             int lamaSewa, double jumlahSolar) {
 
-        super(namaPenyewa, merkMobil, platMobil, tarifPerHari, lamaSewa);
+        super(namaPenyewa, merkMobil, platMobil,
+                tarifPerHari, lamaSewa);
 
         this.jumlahSolar = jumlahSolar;
         this.totalBayar = lamaSewa * tarifPerHari;
@@ -35,14 +36,40 @@ public class MobilDiesel extends Mobil {
         this.totalBayar = totalBayar;
     }
 
+    @Override
+    public String getJenisMobil() {
+        return "Mobil Diesel";
+    }
+
+    @Override
+    public void lakukanPerawatan() {
+        System.out.println("Perawatan mesin dan penggantian oli.");
+    }
+
+    @Override
+    public void tampilkanJadwal() {
+        System.out.println("Jadwal perawatan: Setiap 4 bulan");
+    }
+
+    @Override
+    public void beriPenilaianKondisi(int nilai) {
+
+        if (nilai > NILAI_MAKSIMAL) {
+            nilai = NILAI_MAKSIMAL;
+        }
+
+        System.out.println("Nilai Kondisi Mobil : " + nilai);
+    }
+
     public void tampilkanSolar() {
-        System.out.println("Jumlah Solar : " + jumlahSolar + " liter");
+        System.out.println("Jumlah Solar : "
+                + jumlahSolar + " liter");
     }
 
     @Override
     public void tampilkanData() {
         super.tampilkanData();
         tampilkanSolar();
-        System.out.println("Total Bayar : " + totalBayar);
+        System.out.println("Total Bayar : Rp" + totalBayar);
     }
 }

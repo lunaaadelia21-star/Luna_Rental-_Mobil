@@ -1,6 +1,6 @@
 package com.mycompany.projectpbo;
 
-public class MobilListrik extends Mobil {
+public class MobilListrik extends Mobil implements Perawatan {
 
     private int kapasitasBaterai;
     private int totalBayar;
@@ -9,7 +9,9 @@ public class MobilListrik extends Mobil {
             String platMobil, int tarifPerHari, int lamaSewa,
             int kapasitasBaterai) {
 
-        super(namaPenyewa, merkMobil, platMobil, tarifPerHari, lamaSewa);
+        super(namaPenyewa, merkMobil, platMobil,
+                tarifPerHari, lamaSewa);
+
         this.kapasitasBaterai = kapasitasBaterai;
         this.totalBayar = tarifPerHari * lamaSewa;
     }
@@ -28,6 +30,21 @@ public class MobilListrik extends Mobil {
 
     public void setTotalBayar(int totalBayar) {
         this.totalBayar = totalBayar;
+    }
+
+    @Override
+    public String getJenisMobil() {
+        return "Mobil Listrik";
+    }
+
+    @Override
+    public void lakukanPerawatan() {
+        System.out.println("Perawatan baterai dan sistem listrik.");
+    }
+
+    @Override
+    public void tampilkanJadwal() {
+        System.out.println("Jadwal perawatan: Setiap 3 bulan");
     }
 
     public void tampilkanBateraiAwal() {

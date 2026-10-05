@@ -8,7 +8,7 @@ package com.mycompany.projectpbo;
  *
  * @author Hype
  */
-public class Mobil {
+public abstract class Mobil {
 
     protected String namaPenyewa;
     protected String merkMobil;
@@ -48,4 +48,22 @@ public class Mobil {
 
     void tampilkanData() {
     }
+    
+    public abstract String getJenisMobil();
+    
+    public void tampilkanIndentitas() {
+        System.out.println("Nama Penyewa : " + namaPenyewa);
+        System.out.println("Jenis Mobil : " + getJenisMobil());
+    }
+    
+    public void tampilkanIdentitas() {
+        System.out.println("Nama Penyewa : " + namaPenyewa);
+        System.out.println("Merk Mobil   : " + merkMobil);
+        System.out.println("Plat Mobil   : " + platMobil);
+        System.out.println("Tarif/Hari   : Rp" + tarifPerHari);
+        System.out.println("Lama Sewa    : " + lamaSewaMobil + " hari");
+    }
+        
 }
+  
+
