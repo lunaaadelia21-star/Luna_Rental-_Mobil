@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt
- */
-
 package com.mycompany.projectpbo;
 
 public class MobilDiesel extends Mobil implements Perawatan, PenilaianKondisi {
@@ -52,13 +48,14 @@ public class MobilDiesel extends Mobil implements Perawatan, PenilaianKondisi {
     }
 
     @Override
-    public void beriPenilaianKondisi(int nilai) {
+    public void beriPenilaianKondisi(int nilai) throws NilaiTidakValidException {
 
-        if (nilai > NILAI_MAKSIMAL) {
-            nilai = NILAI_MAKSIMAL;
+        if (nilai < 0 || nilai > NILAI_MAKSIMAL) {
+            throw new NilaiTidakValidException(
+                    "Nilai " + nilai + " tidak valid untuk " + merkMobil + ". Nilai harus di antara 0 - " + NILAI_MAKSIMAL + ".");
         }
 
-        System.out.println("Nilai Kondisi Mobil : " + nilai);
+        System.out.println("Nilai Kondisi " + merkMobil + " : " + nilai);
     }
 
     public void tampilkanSolar() {
