@@ -1,0 +1,5 @@
+﻿target/
+.idea/
+*.class
+*.ser
+data_mobil.txt
